@@ -1,12 +1,13 @@
 import urllib3
 from api_cisco import autenticar, exportar_csv, obtener_inventario
+from webex_notifier import enviar_mensaje_webex
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 
 def main():
   print("\n========================================")
-  print("  AUTOMATIZACIÓN CISCO CATALYST CENTER  ")
+  print("  AUTOMATIZACION CISCO CATALYST CENTER  ")
   print("========================================")
 
   token = autenticar()
@@ -30,6 +31,14 @@ def main():
 
   print("\nExportando inventario a CSV...")
   exportar_csv(dispositivos)
+
+  resumen_webex = (
+    "**Reporte Cisco Catalyst Center**\n\n"
+    "- Estado: Inventario consultado y CSV generado correctamente\n"
+    "- Origen: `main.py` en DEVASC VM"
+    ) 
+  enviar_mensaje_webex(resumen_webex)
+
   print("Proceso finalizado.")
 
 
